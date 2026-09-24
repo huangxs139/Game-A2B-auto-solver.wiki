@@ -45,4 +45,4 @@ This documentation is available in:
 
 ---
 
-For a concise project overview, installation summary, and repository information, see the `README.md` in the main repository.
+For a concise project overview, installation summary, and repository information, see the [`README.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/README.md) in the main repository.

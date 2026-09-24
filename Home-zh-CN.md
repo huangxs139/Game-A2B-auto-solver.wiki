@@ -43,4 +43,4 @@ A2B Auto Solver 是一个用于自动求解编程游戏 **A=B** 谜题的 Python
 
 ---
 
-如果只需要快速了解项目、安装概要以及代码仓库信息，请参阅主代码仓库中的 `README.zh-CN.md`。
+如果只需要快速了解项目、安装概要以及代码仓库信息，请参阅主代码仓库中的 [`README.zh-CN.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/README.zh-CN.md)。
