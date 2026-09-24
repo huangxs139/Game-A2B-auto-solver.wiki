@@ -1,21 +1,21 @@
 # A2B 自动求解器代码库指南
 
-[English](Codebase-Guide.md) | [简体中文](Codebase-Guide-zh-CN.md)
+[[English|Codebase-Guide]] | 简体中文
 
 本指南是当前代码实现的导航地图，面向希望追踪一次运行、诊断故障或在不越过项目所有权边界的前提下修改实现的 Python 开发者。
 
-面向用户的用途和命令请先阅读 [`README.zh-CN.md`](../README.zh-CN.md)；环境配置、CLI 操作、状态管理和常见故障见 [`Getting-Started-zh-CN.md`](Getting-Started-zh-CN.md)；候选合成和分章节策略详见 [`Solving-Algorithms-zh-CN.md`](Solving-Algorithms-zh-CN.md)。本指南关注代码组织、运行时控制流、组件边界和安全扩展点。规范行为与架构约束仍以 [`docs/REQUIREMENTS.md`](../docs/REQUIREMENTS.md) 和 [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) 为准。
+面向用户的用途和命令请先阅读 [`README.zh-CN.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/README.zh-CN.md)；环境配置、CLI 操作、状态管理和常见故障见 [[Getting-Started-zh-CN]]；候选合成和分章节策略详见 [[Solving-Algorithms-zh-CN]]。本指南关注代码组织、运行时控制流、组件边界和安全扩展点。规范行为与架构约束仍以 [`docs/REQUIREMENTS.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/docs/REQUIREMENTS.md) 和 [`docs/ARCHITECTURE.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/docs/ARCHITECTURE.md) 为准。
 
 ## 从这里开始
 
 最短有效阅读顺序：
 
-1. [`a2bautosolver.py`](../a2bautosolver.py)——很小的可执行入口。
-2. [`src/manager.py`](../src/manager.py)——CLI、发现、调度、验证、持久化、诊断和进程生命周期。
-3. [`src/solver_framework.py`](../src/solver_framework.py)——谜题加载，以及求解算法共享的提议/反馈循环。
-4. [`src/solver.py`](../src/solver.py)——覆盖六章的数据驱动候选合成器。
-5. [`src/executor.py`](../src/executor.py)——依据 [`src/rules/a2b_rules.yaml`](../src/rules/a2b_rules.yaml) 解析并执行原生 A=B 程序。
-6. [`tests/`](../tests/)——各边界和集成工作流的可执行示例。
+1. [`a2bautosolver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/a2bautosolver.py)——很小的可执行入口。
+2. [`src/manager.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/manager.py)——CLI、发现、调度、验证、持久化、诊断和进程生命周期。
+3. [`src/solver_framework.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver_framework.py)——谜题加载，以及求解算法共享的提议/反馈循环。
+4. [`src/solver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver.py)——覆盖六章的数据驱动候选合成器。
+5. [`src/executor.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/executor.py)——依据 [`src/rules/a2b_rules.yaml`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/rules/a2b_rules.yaml) 解析并执行原生 A=B 程序。
+6. [`tests/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/)——各边界和集成工作流的可执行示例。
 
 核心依赖方向：
 
@@ -34,26 +34,26 @@ CLI
 
 ### 运行时与源码
 
-- [`a2bautosolver.py`](../a2bautosolver.py) 导入并调用 `src.manager.main`。应从仓库根目录运行，使 `src` 导入自然解析。
-- [`src/manager.py`](../src/manager.py) 是集成应用，拥有命令解析器、Manager、工作进程入口、验证、状态存储、报告和运行摘要。
-- [`src/solver_framework.py`](../src/solver_framework.py) 包含不可变谜题/反馈模型、`PuzzleRepository`、`SolvingAlgorithm` 协议、`SolverSession` 和 `SolverFramework`。
-- [`src/solver.py`](../src/solver.py) 包含 `CandidateSynthesisAlgorithm`、工厂，以及六章所用的候选生成器和推断辅助函数。
-- [`src/executor.py`](../src/executor.py) 包含唯一的 A=B 解析和执行引擎：`Executor`、`ExecutionResult`、`ExecutionObservation` 和 `TerminationKind`。
-- [`src/rules/a2b_rules.yaml`](../src/rules/a2b_rules.yaml) 是受保护的机器可读运行时 Rules；`DEFAULT_RULES_PATH` 指向这里。
+- [`a2bautosolver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/a2bautosolver.py) 导入并调用 `src.manager.main`。应从仓库根目录运行，使 `src` 导入自然解析。
+- [`src/manager.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/manager.py) 是集成应用，拥有命令解析器、Manager、工作进程入口、验证、状态存储、报告和运行摘要。
+- [`src/solver_framework.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver_framework.py) 包含不可变谜题/反馈模型、`PuzzleRepository`、`SolvingAlgorithm` 协议、`SolverSession` 和 `SolverFramework`。
+- [`src/solver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver.py) 包含 `CandidateSynthesisAlgorithm`、工厂，以及六章所用的候选生成器和推断辅助函数。
+- [`src/executor.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/executor.py) 包含唯一的 A=B 解析和执行引擎：`Executor`、`ExecutionResult`、`ExecutionObservation` 和 `TerminationKind`。
+- [`src/rules/a2b_rules.yaml`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/rules/a2b_rules.yaml) 是受保护的机器可读运行时 Rules；`DEFAULT_RULES_PATH` 指向这里。
 
 项目没有安装式包布局、服务层、数据库或独立 Validator 子系统；它是一个从仓库根目录运行、以 `src.*` 导入模块的小型 CLI。
 
 ### 权威数据与持久化数据
 
-主要数据位置为 [`test_data/`](../test_data/)、[`test_output/`](../test_output/)、[`reports/`](../reports/) 和 [`rules/`](../rules/) 下保留的自然语言来源。其结构、运行时处理和所有权边界统一见[文件与产物流](#文件与产物流)。
+主要数据位置为 [`test_data/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/test_data/)、[`test_output/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/test_output/)、[`reports/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/reports/) 和 [`rules/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/rules/) 下保留的自然语言来源。其结构、运行时处理和所有权边界统一见[文件与产物流](#文件与产物流)。
 
 ### 测试、工具、配置和项目文档
 
-- [`tests/test_executor.py`](../tests/test_executor.py)、[`tests/test_solver.py`](../tests/test_solver.py)、[`tests/test_manager.py`](../tests/test_manager.py) 和 [`tests/test_review_candidates.py`](../tests/test_review_candidates.py) 构成 `unittest` 套件。
-- [`tools/review_candidates.py`](../tools/review_candidates.py) 是面向所有者的候选审核 TUI，是改变 `.solve` 中所有者控制的 `status` 和可选 `reason` 的正常途径。
-- [`tools/clean_test_data.py`](../tools/clean_test_data.py) 是破坏性维护工具，会删除 `test_data/` 中名称不匹配其模式的文件。它不属于正常求解/验证流程，仅在目录被增量污染时使用。
-- [`requirements.txt`](../requirements.txt) 当前固定唯一运行时第三方依赖 PyYAML；并发与 IPC 全部使用 Python 标准库。
-- [`AGENTS.md`](../AGENTS.md) 定义仓库级贡献和权限规则；[`docs/`](../docs/) 保存规范性需求、架构、路线图和已接受 Feature 规范。它们是治理和设计来源，不是运行时配置。
+- [`tests/test_executor.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_executor.py)、[`tests/test_solver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_solver.py)、[`tests/test_manager.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_manager.py) 和 [`tests/test_review_candidates.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_review_candidates.py) 构成 `unittest` 套件。
+- [`tools/review_candidates.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tools/review_candidates.py) 是面向所有者的候选审核 TUI，是改变 `.solve` 中所有者控制的 `status` 和可选 `reason` 的正常途径。
+- [`tools/clean_test_data.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tools/clean_test_data.py) 是破坏性维护工具，会删除 `test_data/` 中名称不匹配其模式的文件。它不属于正常求解/验证流程，仅在目录被增量污染时使用。
+- [`requirements.txt`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/requirements.txt) 当前固定唯一运行时第三方依赖 PyYAML；并发与 IPC 全部使用 Python 标准库。
+- [`AGENTS.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/AGENTS.md) 定义仓库级贡献和权限规则；[`docs/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/docs/) 保存规范性需求、架构、路线图和已接受 Feature 规范。它们是治理和设计来源，不是运行时配置。
 - [`user_docs/`](.) 保存用户/开发者文档，而非规范性运行时规范。
 
 生成的 `__pycache__/` 目录只是解释器产物，没有架构作用。
@@ -111,7 +111,7 @@ Solver 有意拆分为：
 - 第 5 章：`_numeric_candidates()`；
 - 第 6 章：`_no_keyword_candidates()`。
 
-`_generate_candidates()` 去除序列化重复程序，并丢弃 `splitlines()` 数超过 `min_lines` 的程序。各章生成器从穷尽式 I/O 数据识别变换并产生原生 A=B 文本；`_infer_character_mapping()`、`_infer_binary_operation()`、`_matches_boolean()`、`_sorting_lines()`、`_fresh_symbols()` 等辅助函数支持这一过程。不存在“谜题 ID 到答案”的表，也没有动态算法注册表；策略解释见 [`Solving-Algorithms-zh-CN.md`](Solving-Algorithms-zh-CN.md)。
+`_generate_candidates()` 去除序列化重复程序，并丢弃 `splitlines()` 数超过 `min_lines` 的程序。各章生成器从穷尽式 I/O 数据识别变换并产生原生 A=B 文本；`_infer_character_mapping()`、`_infer_binary_operation()`、`_matches_boolean()`、`_sorting_lines()`、`_fresh_symbols()` 等辅助函数支持这一过程。不存在“谜题 ID 到答案”的表，也没有动态算法注册表；策略解释见 [[Solving-Algorithms-zh-CN]]。
 
 搜索期成功只是建议性的。当前具体提议默认使用全部用例，但只有后续 Manager 验证通过才可写入 `test_output/`。
 

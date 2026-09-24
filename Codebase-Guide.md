@@ -1,35 +1,35 @@
 # A2B Auto Solver Codebase Guide
 
-[English](Codebase-Guide.md) | [简体中文](Codebase-Guide-zh-CN.md)
+English | [[简体中文|Codebase-Guide-zh-CN]]
 
 This guide is a navigation map for the current implementation. It is intended
 for a Python developer who wants to trace a run, diagnose a failure, or change
 the implementation without crossing the project's ownership boundaries.
 
-For the user-facing purpose and commands, start with [`README.md`](../README.md).
+For the user-facing purpose and commands, start with [`README.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/README.md).
 For environment setup, CLI operation, state-management workflows, and common
-troubleshooting, see [`Getting-Started.md`](Getting-Started.md). For a detailed
+troubleshooting, see [[Getting-Started]]. For a detailed
 explanation of candidate synthesis and the chapter-specific strategies, see
-[`Solving-Algorithms.md`](Solving-Algorithms.md). This guide instead focuses on
+[[Solving-Algorithms]]. This guide instead focuses on
 code organization, runtime control flow, component boundaries, and safe
 extension points. The normative behavior and architectural constraints remain
-in [`docs/REQUIREMENTS.md`](../docs/REQUIREMENTS.md) and
-[`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
+in [`docs/REQUIREMENTS.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/docs/REQUIREMENTS.md) and
+[`docs/ARCHITECTURE.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/docs/ARCHITECTURE.md).
 
 ## Start here
 
 The shortest useful reading order is:
 
-1. [`a2bautosolver.py`](../a2bautosolver.py) — the tiny executable entry point.
-2. [`src/manager.py`](../src/manager.py) — CLI handling, discovery, scheduling,
+1. [`a2bautosolver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/a2bautosolver.py) — the tiny executable entry point.
+2. [`src/manager.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/manager.py) — CLI handling, discovery, scheduling,
    validation, persistence, diagnostics, and process lifecycle.
-3. [`src/solver_framework.py`](../src/solver_framework.py) — puzzle loading and
+3. [`src/solver_framework.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver_framework.py) — puzzle loading and
    the common proposal/feedback loop used by solving algorithms.
-4. [`src/solver.py`](../src/solver.py) — the concrete data-driven candidate
+4. [`src/solver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver.py) — the concrete data-driven candidate
    synthesizer for all six chapters.
-5. [`src/executor.py`](../src/executor.py) — parsing and execution of native A=B
-   programs according to [`src/rules/a2b_rules.yaml`](../src/rules/a2b_rules.yaml).
-6. [`tests/`](../tests/) — executable examples of each boundary and of the
+5. [`src/executor.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/executor.py) — parsing and execution of native A=B
+   programs according to [`src/rules/a2b_rules.yaml`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/rules/a2b_rules.yaml).
+6. [`tests/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/) — executable examples of each boundary and of the
    integrated workflow.
 
 The central dependency direction is:
@@ -51,22 +51,22 @@ what to propose; only Manager-owned full validation authorizes persistence.
 
 ### Runtime and source
 
-- [`a2bautosolver.py`](../a2bautosolver.py) imports and calls
+- [`a2bautosolver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/a2bautosolver.py) imports and calls
   `src.manager.main`. Run it from the repository root so the `src` imports
   resolve naturally.
-- [`src/manager.py`](../src/manager.py) is the integrated application. It owns
+- [`src/manager.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/manager.py) is the integrated application. It owns
   the command parser, Manager, worker entry points, validation, state storage,
   reporting, and run summaries.
-- [`src/solver_framework.py`](../src/solver_framework.py) contains immutable
+- [`src/solver_framework.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver_framework.py) contains immutable
   puzzle and feedback models, `PuzzleRepository`, the `SolvingAlgorithm`
   protocol, `SolverSession`, and `SolverFramework`.
-- [`src/solver.py`](../src/solver.py) contains `CandidateSynthesisAlgorithm`,
+- [`src/solver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/solver.py) contains `CandidateSynthesisAlgorithm`,
   its factory, and the candidate generators and inference helpers used by the
   six implemented chapters.
-- [`src/executor.py`](../src/executor.py) contains the sole A=B parser and
+- [`src/executor.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/executor.py) contains the sole A=B parser and
   execution engine: `Executor`, `ExecutionResult`, `ExecutionObservation`, and
   `TerminationKind`.
-- [`src/rules/a2b_rules.yaml`](../src/rules/a2b_rules.yaml) is the protected,
+- [`src/rules/a2b_rules.yaml`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/src/rules/a2b_rules.yaml) is the protected,
   machine-readable runtime Rules definition. `DEFAULT_RULES_PATH` points here.
 
 There is no installed-package layout, service layer, database, or independent
@@ -75,31 +75,31 @@ modules are imported as `src.*`.
 
 ### Authoritative and persisted data
 
-The principal data locations are [`test_data/`](../test_data/),
-[`test_output/`](../test_output/), [`reports/`](../reports/), and the retained
-natural-language source under [`rules/`](../rules/). Their schemas, runtime
+The principal data locations are [`test_data/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/test_data/),
+[`test_output/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/test_output/), [`reports/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/reports/), and the retained
+natural-language source under [`rules/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/rules/). Their schemas, runtime
 treatment, and ownership boundaries are covered once in
 [Files and artifact flows](#files-and-artifact-flows).
 
 ### Tests, tools, configuration, and project documents
 
-- [`tests/test_executor.py`](../tests/test_executor.py),
-  [`tests/test_solver.py`](../tests/test_solver.py),
-  [`tests/test_manager.py`](../tests/test_manager.py), and
-  [`tests/test_review_candidates.py`](../tests/test_review_candidates.py) form
+- [`tests/test_executor.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_executor.py),
+  [`tests/test_solver.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_solver.py),
+  [`tests/test_manager.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_manager.py), and
+  [`tests/test_review_candidates.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tests/test_review_candidates.py) form
   the `unittest` suite.
-- [`tools/review_candidates.py`](../tools/review_candidates.py) is the
+- [`tools/review_candidates.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tools/review_candidates.py) is the
   owner-facing candidate review TUI. It is the normal code path for changing
   the owner-controlled `status` and optional `reason` fields in `.solve` files.
-- [`tools/clean_test_data.py`](../tools/clean_test_data.py) is a destructive
+- [`tools/clean_test_data.py`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/tools/clean_test_data.py) is a destructive
   maintenance utility that deletes files in `test_data/` whose names do not
   match its pattern. It is not part of normal solving or validation and should
   not be used casually around authoritative inputs.
-- [`requirements.txt`](../requirements.txt) currently pins the only runtime
+- [`requirements.txt`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/requirements.txt) currently pins the only runtime
   third-party dependency, PyYAML. All concurrency and IPC use the Python
   standard library.
-- [`AGENTS.md`](../AGENTS.md) defines repository-specific contribution and
-  authority rules. [`docs/`](../docs/) holds normative requirements,
+- [`AGENTS.md`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/AGENTS.md) defines repository-specific contribution and
+  authority rules. [`docs/`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/docs/) holds normative requirements,
   architecture, roadmap, and accepted feature specifications. They are project
   governance and design sources, not runtime configuration.
 - [`user_docs/`](.) is for user/developer documentation, not normative runtime
@@ -200,7 +200,7 @@ native A=B program text; helpers such as `_infer_character_mapping()`,
 `_infer_binary_operation()`, `_matches_boolean()`, `_sorting_lines()`, and
 `_fresh_symbols()` support that work. There is no puzzle-ID-to-answer table and
 no dynamically loaded algorithm registry. See
-[`Solving-Algorithms.md`](Solving-Algorithms.md) for the algorithmic explanation
+[[Solving-Algorithms]] for the algorithmic explanation
 rather than treating this navigation guide as a strategy reference.
 
 Search-time success is advisory. Even though the current concrete proposals
@@ -494,7 +494,7 @@ configuration file loader.
 ## Tests and verification code
 
 The test suite uses standard-library `unittest` and can be run after installing
-[`requirements.txt`](../requirements.txt):
+[`requirements.txt`](https://github.com/huangxs139/Game-A2B-auto-solver/blob/main/requirements.txt):
 
 ```bash
 python -m unittest discover -s tests -v
