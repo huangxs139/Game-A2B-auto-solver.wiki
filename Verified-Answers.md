@@ -1,5 +1,7 @@
 # Verified Answers
 
+English | [[简体中文|Verified-Answers-zh-CN]]
+
 ## 1-1 A to B (c1_1_atob)
 **Input:** A string of "a", "b" and "c".
 **Output:** Replace each "a" with "b".

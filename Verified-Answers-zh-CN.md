@@ -1,5 +1,7 @@
 # 已验证答案
 
+[[English|Verified-Answers]] | 简体中文
+
 ## 1-1 A到B (c1_1_atob)
 **输入：** 一个由a,b和c组成的字符串。
 **输出：** 将每个a替换为b。
