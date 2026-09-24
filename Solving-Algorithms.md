@@ -1,6 +1,6 @@
 # A2B Auto Solver: Implemented Solving Algorithms
 
-[English](Solving-Algorithms.md) | [简体中文](Solving-Algorithms-zh-CN.md)
+English | [[简体中文|Solving-Algorithms-zh-CN]]
 
 This document explains the algorithms that actually synthesize A=B programs
 in `src/solver.py`. Its subject is the search itself: how the Solver recognizes
